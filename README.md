@@ -17,9 +17,13 @@ Phase 1, step 1–5 (offline core) done:
 | Chain correlation | `backend/app/engine/chain.py` | Links SMS → link → payment within a 30-min window per session (RQ1); can be switched off for ablation |
 | Risk engine | `backend/app/engine/risk.py` | Scores signals, adds device context (call, screen sharing), decides, builds the explanation |
 | Network inspector | `backend/app/analyzers/network.py`, `deep_url.py` | Follows the real redirect chain (HTTP, meta-refresh, JS), domain age + registrar via RDAP, TLS certificate, password/card/OTP forms on the final page; refuses private addresses; failures → "incomplete" (Caution, never silent Allow) |
-| API | `backend/app/main.py` | `POST /check/url`, `/check/sms`, `/check/upi` (add `"deep": true` for network checks) |
+| Identity & Provenance Engine | `backend/app/engine/provenance.py` | Checks every piece of evidence (sender ID, link domains, website domain, certificate organisation, UPI ID) against the claimed organisation; each check is listed in the Trust Passport as match / mismatch / unknown. Catches a correct-looking sender ID with an unbranded bad link |
+| Threat graph | `backend/app/engine/graph.py` | Persistent SQLite memory across sessions: domains, sender IDs, phone numbers and UPI IDs from blocked scams, linked when seen together. Flags reuse of a known-bad indicator, or one connected to it. Phone numbers and UPI IDs are stored only as salted hashes; official and shortener domains are never marked bad |
+| API | `backend/app/main.py` | `POST /check/url`, `/check/sms`, `/check/upi` (add `"deep": true` for network checks), `GET /graph/stats` |
 
-Not yet built: page rendering and visual brand matching, ML classifiers, threat graph storage, browser extension, Android app, evaluation scripts.
+The graph is stored in `backend/var/graph.sqlite3` (override with `PREGUARD_DB`; set `PREGUARD_GRAPH_SALT` to a secret value outside development). `Pipeline(correlation=False)` turns off both the chain tracker and the graph for the RQ1 ablation.
+
+Not yet built: page rendering and visual brand matching, ML classifiers, browser extension, Android app, evaluation scripts.
 
 Known limits of the network checks: a deep check takes about 3–5 s live (the 300 ms target applies to the offline check, which apps should show first); DNS rebinding is not fully blocked yet (see `network.py`). Live test: `PREGUARD_LIVE=1 .venv/bin/python -m pytest -q`.
 

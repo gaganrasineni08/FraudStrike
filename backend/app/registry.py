@@ -49,6 +49,9 @@ class Registry:
         raw = json.loads(path.read_text())
         return cls([Entity(**e) for e in raw["entities"]])
 
+    def by_name(self, name: str | None) -> Entity | None:
+        return next((e for e in self.entities if e.name == name), None) if name else None
+
     def by_domain(self, host: str) -> Entity | None:
         return next((e for e in self.entities if e.owns_domain(host)), None)
 

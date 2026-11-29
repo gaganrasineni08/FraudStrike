@@ -47,12 +47,28 @@ class VerificationLevel(str, Enum):
     MISMATCH = "mismatch"
 
 
+class EvidenceStatus(str, Enum):
+    MATCH = "match"
+    MISMATCH = "mismatch"
+    UNKNOWN = "unknown"
+
+
+class Evidence(BaseModel):
+    """One identity check: does this piece of technical evidence fit the claimed organisation?"""
+
+    check: str = Field(description="sender_id | link_domain | website_domain | certificate | upi_id")
+    value: str
+    status: EvidenceStatus
+    detail: str
+
+
 class TrustPassport(BaseModel):
     """Claimed identity vs. observed evidence for one object."""
 
     claimed_entity: str | None = None
     observed: dict[str, str] = Field(default_factory=dict)
     level: VerificationLevel = VerificationLevel.UNVERIFIED
+    evidence: list[Evidence] = Field(default_factory=list)
 
 
 class AnalyzerResult(BaseModel):

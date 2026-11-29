@@ -99,6 +99,7 @@ def analyze_url_deep(url: str, inspector: NetworkInspector,
         result.passport.observed["registrar"] = report.registrar
     if report.cert:
         result.passport.observed["certificate_issuer"] = report.cert["issuer"]
+        result.passport.observed["certificate_subject"] = report.cert["subject"]
     result.signals.extend(network_signals(report, official))
     result.requested = sorted(set(result.requested) | set(report.page_asks))
     return result

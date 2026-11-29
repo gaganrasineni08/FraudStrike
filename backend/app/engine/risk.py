@@ -77,8 +77,14 @@ def explain(kind: str, passport: TrustPassport, requested: list[str],
             signals: list[Signal], decision: Decision) -> Explanation:
     who = (f"Claims to be {passport.claimed_entity}" if passport.claimed_entity
            else "Does not clearly claim to be any known organisation")
-    obs = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in passport.observed.items())
-    where = f"{obs}. This {LEVEL_TEXT[passport.level]}." if obs else "Origin unknown."
+    shown = ("host", "sender", "payee_vpa", "payee_name", "domain_age_days", "registrar", "started_at")
+    obs = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in passport.observed.items() if k in shown)
+    if passport.evidence:
+        where = " ".join(e.detail for e in passport.evidence) + f" Overall, it {LEVEL_TEXT[passport.level]}."
+        if obs:
+            where = f"{obs}. " + where
+    else:
+        where = f"{obs}. This {LEVEL_TEXT[passport.level]}." if obs else "Origin unknown."
     what = WHAT.get(kind, kind)
     asks = sorted(set(requested) - {"payment"} if kind == "upi" else set(requested))
     if asks:

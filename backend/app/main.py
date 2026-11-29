@@ -1,18 +1,29 @@
 """PreGuard API. Run: uvicorn app.main:app --reload (from backend/)."""
 
+import os
+from pathlib import Path
+
 from fastapi import FastAPI
 
+from app.engine.graph import ThreatGraph
 from app.models import SmsCheck, UpiCheck, UrlCheck, Verdict
 from app.pipeline import Pipeline
 
-app = FastAPI(title="PreGuard", version="0.1.0",
+GRAPH_PATH = os.getenv("PREGUARD_DB", str(Path(__file__).resolve().parents[1] / "var" / "graph.sqlite3"))
+
+app = FastAPI(title="PreGuard", version="0.2.0",
               description="Pre-action fraud checks for links, messages and UPI payments.")
-pipeline = Pipeline()
+pipeline = Pipeline(graph=ThreatGraph(GRAPH_PATH))
 
 
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/graph/stats")
+def graph_stats() -> dict:
+    return pipeline.graph.stats()
 
 
 @app.post("/check/url", response_model=Verdict)
