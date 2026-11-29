@@ -7,7 +7,7 @@ from app.models import (
     Signal, TrustPassport, Verdict, VerificationLevel,
 )
 
-SENSITIVE = {"payment", "pin", "otp", "card"}
+SENSITIVE = {"payment", "pin", "otp", "card", "password"}
 SEVERITY_ORDER = list(Severity)
 
 
@@ -45,6 +45,8 @@ def decide(signals: list[Signal], score: int, requested: list[str], passport: Tr
         return Decision.VERIFY if SENSITIVE & set(requested) else Decision.CAUTION
     if score >= 15:
         return Decision.CAUTION
+    if any(s.code.endswith(".incomplete") for s in signals):
+        return Decision.CAUTION  # never silently allow when checks could not finish
     return Decision.ALLOW
 
 

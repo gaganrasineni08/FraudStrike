@@ -90,6 +90,7 @@ class DeviceContext(BaseModel):
 
 class UrlCheck(BaseModel):
     url: str
+    deep: bool = Field(False, description="Also follow redirects, check domain age and certificate (network)")
     session_id: str | None = None
     context: DeviceContext = Field(default_factory=DeviceContext)
 
@@ -97,6 +98,7 @@ class UrlCheck(BaseModel):
 class SmsCheck(BaseModel):
     sender: str
     body: str
+    deep: bool = Field(False, description="Also run network checks on links in the message")
     session_id: str | None = None
     context: DeviceContext = Field(default_factory=DeviceContext)
 

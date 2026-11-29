@@ -13,7 +13,10 @@ import tldextract
 DATA_FILE = Path(__file__).parent / "data" / "trusted_entities.json"
 
 # Use the bundled public-suffix snapshot; never fetch it over the network.
-_extract = tldextract.TLDExtract(suffix_list_urls=())
+# bank.in / fin.in are India's newer restricted zones for banks and financial
+# firms; the bundled snapshot may not list them, which would make every bank
+# look like the same site "bank.in".
+_extract = tldextract.TLDExtract(suffix_list_urls=(), extra_suffixes=["bank.in", "fin.in"])
 
 
 def registered_domain(host: str) -> str:

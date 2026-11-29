@@ -16,9 +16,12 @@ Phase 1, step 1–5 (offline core) done:
 | UPI analyzer | `backend/app/analyzers/upi.py` | `upi://` parsing, collect-request "receive money" scam, brand → personal VPA, QR merchant-name mismatch, fee lures |
 | Chain correlation | `backend/app/engine/chain.py` | Links SMS → link → payment within a 30-min window per session (RQ1); can be switched off for ablation |
 | Risk engine | `backend/app/engine/risk.py` | Scores signals, adds device context (call, screen sharing), decides, builds the explanation |
-| API | `backend/app/main.py` | `POST /check/url`, `/check/sms`, `/check/upi` |
+| Network inspector | `backend/app/analyzers/network.py`, `deep_url.py` | Follows the real redirect chain (HTTP, meta-refresh, JS), domain age + registrar via RDAP, TLS certificate, password/card/OTP forms on the final page; refuses private addresses; failures → "incomplete" (Caution, never silent Allow) |
+| API | `backend/app/main.py` | `POST /check/url`, `/check/sms`, `/check/upi` (add `"deep": true` for network checks) |
 
-Not yet built: network checks (domain age, redirects, certificates, page rendering), ML classifiers, threat graph storage, browser extension, Android app, evaluation scripts.
+Not yet built: page rendering and visual brand matching, ML classifiers, threat graph storage, browser extension, Android app, evaluation scripts.
+
+Known limits of the network checks: a deep check takes about 3–5 s live (the 300 ms target applies to the offline check, which apps should show first); DNS rebinding is not fully blocked yet (see `network.py`). Live test: `PREGUARD_LIVE=1 .venv/bin/python -m pytest -q`.
 
 ## Run
 
