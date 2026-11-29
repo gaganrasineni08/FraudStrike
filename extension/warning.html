@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 720px; margin: 40px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    details summary { cursor: pointer; color: var(--muted); }
+    .proceed { margin-top: 10px; display: grid; gap: 10px; }
+    .brand { font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">PreGuard</div>
+    <section id="hero" class="card hero">
+      <h1 id="title">Checking…</h1>
+      <p id="target" class="url muted"></p>
+      <p><span id="score" class="score"></span></p>
+      <p id="should"></p>
+    </section>
+
+    <section class="card qa" id="qa" hidden>
+      <div><h2>Who</h2><p id="who"></p></div>
+      <div><h2>Where</h2><p id="where"></p></div>
+      <div><h2>What</h2><p id="what"></p></div>
+      <div><h2>Why</h2><ul id="why"></ul></div>
+      <div id="evidence-box" hidden><h2>Identity evidence</h2><ul class="evidence" id="evidence"></ul></div>
+    </section>
+
+    <section class="actions" id="actions">
+      <button class="primary" id="leave">Leave this site</button>
+      <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report at cybercrime.gov.in</a>
+      <span class="muted">or call 1930</span>
+    </section>
+
+    <details class="card" id="proceed-box" hidden>
+      <summary>Continue anyway (not recommended)</summary>
+      <div class="proceed">
+        <label><input type="checkbox" id="understand"> I understand this site may steal my passwords, card details or money.</label>
+        <div><button id="proceed" disabled>Continue to the site</button></div>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="warning.js"></script>
+</body>
+</html>

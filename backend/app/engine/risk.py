@@ -8,6 +8,12 @@ from app.models import (
 )
 
 SENSITIVE = {"payment", "pin", "otp", "card", "password"}
+# Strong evidence of impersonating a registered organisation: decision is at least VERIFY.
+# (url.brand_in_path is deliberately absent: a news article may simply mention a bank.)
+IMPERSONATION = {
+    "url.brand_in_unofficial_domain", "url.lookalike_domain", "sms.sender_mismatch",
+    "sms.brand_from_phone_number", "provenance.link_not_official", "upi.brand_to_personal_vpa",
+}
 SEVERITY_ORDER = list(Severity)
 
 
@@ -41,6 +47,8 @@ def decide(signals: list[Signal], score: int, requested: list[str], passport: Tr
         return Decision.BLOCK
     if passport.level == VerificationLevel.VERIFIED and worst < SEVERITY_ORDER.index(Severity.HIGH):
         return Decision.ALLOW if score < 35 else Decision.CAUTION
+    if passport.level == VerificationLevel.MISMATCH and any(s.code in IMPERSONATION for s in signals):
+        return Decision.VERIFY  # pretending to be a registered organisation is never just "be careful"
     if score >= 35:
         return Decision.VERIFY if SENSITIVE & set(requested) else Decision.CAUTION
     if score >= 15:
@@ -81,6 +89,9 @@ def explain(kind: str, passport: TrustPassport, requested: list[str],
     obs = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in passport.observed.items() if k in shown)
     if passport.evidence:
         where = " ".join(e.detail for e in passport.evidence) + f" Overall, it {LEVEL_TEXT[passport.level]}."
+        # The evidence already names the host/sender; keep only the extra facts.
+        obs = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in passport.observed.items()
+                        if k in shown and k not in ("host", "sender", "payee_vpa"))
         if obs:
             where = f"{obs}. " + where
     else:

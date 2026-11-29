@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PreGuard",
+  "version": "0.1.0",
+  "description": "Checks links and pages before you act, and explains why something looks like a scam.",
+  "permissions": ["storage", "webNavigation", "tabs", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "PreGuard" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": []
+}

@@ -108,8 +108,10 @@ class Pipeline:
         result.signals += [s for s in signals if s.code not in seen]
 
         indicators = domain_indicators(result.extracted_urls)
-        indicators.append(Indicator("phone", re.sub(r"\D", "", req.sender)[-10:]) if is_phone_number(req.sender)
-                          else Indicator("sender", normalise_sender(req.sender)))
+        if is_phone_number(req.sender):
+            indicators.append(Indicator("phone", re.sub(r"\D", "", req.sender)[-10:]))
+        elif req.sender.strip():
+            indicators.append(Indicator("sender", normalise_sender(req.sender)))
         indicators += [Indicator("phone", re.sub(r"\D", "", p)[-10:]) for p in PHONE_RE.findall(req.body)]
         return self._run(result, indicators, req.session_id, req.context)
 

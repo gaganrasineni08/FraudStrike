@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PreGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { width: 380px; }
+    main { padding: 12px; display: grid; gap: 10px; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    header strong { font-size: 16px; }
+    #server { font-size: 12px; }
+    .hero h1 { font-size: 18px; }
+    .qa { gap: 8px; font-size: 14px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .tabs { display: flex; gap: 6px; }
+    .tabs button { flex: 1; padding: 6px; }
+    .tabs button[aria-selected=true] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    #msg-result:empty { display: none; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+    .settings { display: grid; gap: 8px; margin-top: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><strong>PreGuard</strong><span id="server" class="muted">checking server…</span></header>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-site" role="tab" aria-selected="true">This site</button>
+      <button id="tab-msg" role="tab" aria-selected="false">Check a message</button>
+    </div>
+
+    <section id="panel-site" class="panel">
+      <div id="hero" class="card hero">
+        <h1 id="title">No result yet</h1>
+        <p id="target" class="url muted"></p>
+        <p><span id="score" class="score"></span></p>
+        <p id="should"></p>
+      </div>
+      <div class="card qa" id="qa" hidden>
+        <div><h2>Who</h2><p id="who"></p></div>
+        <div><h2>Where</h2><p id="where"></p></div>
+        <div><h2>What</h2><p id="what"></p></div>
+        <div><h2>Why</h2><ul id="why"></ul></div>
+        <div id="evidence-box" hidden><h2>Identity evidence</h2><ul class="evidence" id="evidence"></ul></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="recheck">Check this page again</button></div>
+    </section>
+
+    <section id="panel-msg" class="panel" hidden>
+      <div class="card" style="display:grid; gap:8px">
+        <label class="muted" for="sender">Sender (ID or number, optional)</label>
+        <input type="text" id="sender" placeholder="e.g. AX-HDFCBK or +91 98…">
+        <label class="muted" for="body">Message</label>
+        <textarea id="body" placeholder="Paste an SMS, WhatsApp or email message"></textarea>
+        <div class="row"><button class="primary" id="check-msg">Check message</button>
+          <span class="muted" style="font-size:12px">Sent only to your PreGuard server, never stored.</span></div>
+      </div>
+      <div id="msg-result"></div>
+    </section>
+
+    <details>
+      <summary>Settings</summary>
+      <div class="settings">
+        <label class="row"><input type="checkbox" id="enabled"> Protect pages as they open</label>
+        <label class="row"><input type="checkbox" id="deep"> Deep checks (redirects, domain age, certificate)</label>
+        <label>Server address <input type="text" id="apiBase"></label>
+        <div><button id="save">Save</button> <span id="saved" class="muted"></span></div>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

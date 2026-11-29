@@ -68,7 +68,9 @@ class ChainTracker:
             if prev.score < SUSPICIOUS_SCORE:
                 continue
             mins = max(1, round((self._clock() - prev.at) / 60))
-            if kind == "url" and domains & prev.domains:
+            # A link is tied to an earlier MESSAGE that carried it, never to an earlier check
+            # of a link (e.g. the quick and deep check of the same page).
+            if kind == "url" and prev.kind != "url" and domains & prev.domains:
                 linked = prev
                 signals.append(Signal(
                     code="chain.link_from_suspicious_message", severity=Severity.HIGH, source="chain",

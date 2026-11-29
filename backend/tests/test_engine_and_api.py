@@ -73,3 +73,22 @@ def test_payment_after_scam_sms_is_flagged_and_correlation_can_be_disabled():
     assert with_chain.decision == Decision.BLOCK
     assert "chain.payment_after_suspicious_event" in {s.code for s in with_chain.signals}
     assert with_chain.score > without_chain.score
+
+
+def test_rechecking_the_same_link_is_not_self_correlated():
+    """The extension checks a page twice (quick, then deep): that must not look like a chain."""
+    p = Pipeline()
+    url = "http://sbi-kyc-update.in/login"
+    p.check_url(UrlCheck(url=url, session_id="tab"))
+    again = p.check_url(UrlCheck(url=url, session_id="tab"))
+    assert "chain.link_from_suspicious_message" not in {s.code for s in again.signals}
+
+
+def test_impersonating_domain_is_at_least_verify():
+    v = Pipeline().check_url(UrlCheck(url="http://sbi-kyc-update.in/login"))
+    assert v.decision in (Decision.VERIFY, Decision.BLOCK)
+
+
+def test_article_that_mentions_a_bank_is_not_escalated():
+    v = Pipeline().check_url(UrlCheck(url="https://news-site.com/business/sbi-raises-fd-rates"))
+    assert v.decision in (Decision.ALLOW, Decision.CAUTION)

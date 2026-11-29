@@ -112,7 +112,7 @@ class UrlCheck(BaseModel):
 
 
 class SmsCheck(BaseModel):
-    sender: str
+    sender: str = Field("", description="Sender ID or number; empty for pasted text of unknown origin")
     body: str
     deep: bool = Field(False, description="Also run network checks on links in the message")
     session_id: str | None = None

@@ -6,7 +6,7 @@ Proposal: https://claude.ai/artifact/GZCE865awfH5hsChqS31y9
 
 ## Status
 
-Phase 1, step 1–5 (offline core) done:
+Phase 1 backend core and browser extension done:
 
 | Part | File | What it does |
 |---|---|---|
@@ -19,11 +19,12 @@ Phase 1, step 1–5 (offline core) done:
 | Network inspector | `backend/app/analyzers/network.py`, `deep_url.py` | Follows the real redirect chain (HTTP, meta-refresh, JS), domain age + registrar via RDAP, TLS certificate, password/card/OTP forms on the final page; refuses private addresses; failures → "incomplete" (Caution, never silent Allow) |
 | Identity & Provenance Engine | `backend/app/engine/provenance.py` | Checks every piece of evidence (sender ID, link domains, website domain, certificate organisation, UPI ID) against the claimed organisation; each check is listed in the Trust Passport as match / mismatch / unknown. Catches a correct-looking sender ID with an unbranded bad link |
 | Threat graph | `backend/app/engine/graph.py` | Persistent SQLite memory across sessions: domains, sender IDs, phone numbers and UPI IDs from blocked scams, linked when seen together. Flags reuse of a known-bad indicator, or one connected to it. Phone numbers and UPI IDs are stored only as salted hashes; official and shortener domains are never marked bad |
+| Browser extension | `extension/` | Chrome/Brave/Edge (Manifest V3). Checks every page as it opens (quick offline check, then deep check); Block/Verify → full warning page with the five-question report, Caution → banner; warns when typing into password/card/OTP fields on unverified sites; popup shows the site's result and checks pasted messages; right-click → check a link or selected text |
 | API | `backend/app/main.py` | `POST /check/url`, `/check/sms`, `/check/upi` (add `"deep": true` for network checks), `GET /graph/stats` |
 
 The graph is stored in `backend/var/graph.sqlite3` (override with `PREGUARD_DB`; set `PREGUARD_GRAPH_SALT` to a secret value outside development). `Pipeline(correlation=False)` turns off both the chain tracker and the graph for the RQ1 ablation.
 
-Not yet built: page rendering and visual brand matching, ML classifiers, browser extension, Android app, evaluation scripts.
+Not yet built: page rendering and visual brand matching, ML classifiers, Android app, evaluation scripts.
 
 Known limits of the network checks: a deep check takes about 3–5 s live (the 300 ms target applies to the offline check, which apps should show first); DNS rebinding is not fully blocked yet (see `network.py`). Live test: `PREGUARD_LIVE=1 .venv/bin/python -m pytest -q`.
 
@@ -33,17 +34,27 @@ Known limits of the network checks: a deep check takes about 3–5 s live (the 3
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q
-.venv/bin/uvicorn app.main:app --reload
+.venv/bin/uvicorn app.main:app --port 8077 --reload
 ```
 
-Then open http://127.0.0.1:8000/docs to try the endpoints.
+PreGuard uses port **8077** (8000 is often taken by other projects). Open http://127.0.0.1:8077/docs to try the endpoints.
 
 Example:
 
 ```bash
-curl -s localhost:8000/check/sms -H 'content-type: application/json' \
+curl -s localhost:8077/check/sms -H 'content-type: application/json' \
   -d '{"sender":"+919876543210","body":"Dear SBI customer, your account will be blocked today. Update KYC now: sbi-kyc-update.in/verify"}'
 ```
+
+## Browser extension
+
+1. Start the backend (above).
+2. Open `brave://extensions` (or `chrome://extensions`), turn on **Developer mode**, click **Load unpacked** and pick the `extension/` folder.
+3. Visit any site. The PreGuard toolbar badge shows ✓ (verified), • (caution), ? (verify) or ! (blocked).
+
+Extension tests: `cd extension && node --test tests/logic.test.mjs`. The extension only sends page URLs (or text you paste) to the server address in its settings, which defaults to this computer.
+
+![Warning page](docs/screenshot-warning.png)
 
 ## Privacy rules (enforced in code)
 

@@ -84,6 +84,8 @@ def analyze_sms(sender: str, body: str, registry: Registry | None = None) -> Ana
             passport.level = VerificationLevel.VERIFIED
             signals.append(_sig("sms.registered_sender", Severity.INFO,
                                 f"Sent from a registered {claimed.name} sender ID."))
+        elif not sender.strip():
+            passport.level = VerificationLevel.UNVERIFIED  # pasted text: sender not known
         elif is_phone_number(sender):
             passport.level = VerificationLevel.MISMATCH
             signals.append(_sig("sms.brand_from_phone_number", Severity.HIGH,

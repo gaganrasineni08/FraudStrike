@@ -1,0 +1,37 @@
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #5b6470; --line: #e2e5ea;
+  --block: #c62828; --verify: #ef6c00; --caution: #b88600; --allow: #2e7d32; --accent: #1f5fbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181c; --card: #1e2227; --ink: #e8ebef; --muted: #9aa3ad; --line: #2e333a;
+          --block: #ef5350; --verify: #ffa040; --caution: #e0b432; --allow: #66bb6a; --accent: #6ea8ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.muted { color: var(--muted); }
+.url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
+.tone-block { --tone: var(--block); } .tone-verify { --tone: var(--verify); }
+.tone-caution { --tone: var(--caution); } .tone-allow { --tone: var(--allow); } .tone-error { --tone: var(--muted); }
+.hero { border-left: 6px solid var(--tone); }
+.hero h1 { color: var(--tone); }
+.score { display: inline-block; border: 1px solid var(--tone); color: var(--tone); border-radius: 999px;
+         padding: 1px 10px; font-size: 13px; font-weight: 600; }
+.qa { display: grid; gap: 12px; }
+.qa p, .qa ul { margin: 0; }
+.qa ul { padding-left: 20px; }
+.evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.evidence li { display: flex; gap: 8px; align-items: baseline; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.match { background: var(--allow); } .dot.mismatch { background: var(--block); } .dot.unknown { background: var(--muted); }
+button { font: inherit; border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line);
+         background: var(--card); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+a { color: var(--accent); }
+input[type=text], textarea { width: 100%; font: inherit; padding: 8px 10px; border-radius: 8px;
+         border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+textarea { min-height: 90px; resize: vertical; }
