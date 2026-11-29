@@ -1,0 +1,89 @@
+{
+  "_meta": {
+    "version": "0.1.0-sample",
+    "note": "SAMPLE registry for development. Domains are the organisations' public sites; SMS headers are believed-correct examples and MUST be verified against TRAI DLT / official bank pages before evaluation. official_vpas is intentionally empty until verified sources are collected."
+  },
+  "entities": [
+    {
+      "id": "sbi",
+      "name": "State Bank of India",
+      "category": "bank",
+      "brand_keywords": ["sbi", "statebank", "onlinesbi", "yonosbi", "yono"],
+      "domains": ["sbi.co.in", "onlinesbi.sbi", "sbi.bank.in", "sbicard.com"],
+      "sms_headers": ["SBIINB", "CBSSBI", "SBIBNK", "SBIPSG", "ATMSBI"],
+      "official_vpas": []
+    },
+    {
+      "id": "hdfc",
+      "name": "HDFC Bank",
+      "category": "bank",
+      "brand_keywords": ["hdfc", "hdfcbank"],
+      "domains": ["hdfcbank.com", "hdfc.bank.in"],
+      "sms_headers": ["HDFCBK", "HDFCBN"],
+      "official_vpas": []
+    },
+    {
+      "id": "icici",
+      "name": "ICICI Bank",
+      "category": "bank",
+      "brand_keywords": ["icici", "icicibank"],
+      "domains": ["icicibank.com", "icici.bank.in"],
+      "sms_headers": ["ICICIB", "ICICIT"],
+      "official_vpas": []
+    },
+    {
+      "id": "axis",
+      "name": "Axis Bank",
+      "category": "bank",
+      "brand_keywords": ["axis", "axisbank"],
+      "domains": ["axisbank.com", "axis.bank.in"],
+      "sms_headers": ["AXISBK", "AXISMR"],
+      "official_vpas": []
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "category": "payments",
+      "brand_keywords": ["paytm"],
+      "domains": ["paytm.com"],
+      "sms_headers": ["PAYTMB", "iPaytm"],
+      "official_vpas": []
+    },
+    {
+      "id": "phonepe",
+      "name": "PhonePe",
+      "category": "payments",
+      "brand_keywords": ["phonepe"],
+      "domains": ["phonepe.com"],
+      "sms_headers": ["PHONPE"],
+      "official_vpas": []
+    },
+    {
+      "id": "incometax",
+      "name": "Income Tax Department",
+      "category": "government",
+      "brand_keywords": ["incometax", "itr", "itrefund"],
+      "domains": ["incometax.gov.in", "incometaxindia.gov.in"],
+      "sms_headers": ["ITDEPT", "ITDCPC"],
+      "official_vpas": []
+    },
+    {
+      "id": "indiapost",
+      "name": "India Post",
+      "category": "government",
+      "brand_keywords": ["indiapost", "speedpost"],
+      "domains": ["indiapost.gov.in"],
+      "sms_headers": ["INPOST"],
+      "official_vpas": []
+    },
+    {
+      "id": "uidai",
+      "name": "UIDAI (Aadhaar)",
+      "category": "government",
+      "brand_keywords": ["aadhaar", "aadhar", "uidai"],
+      "domains": ["uidai.gov.in", "myaadhaar.uidai.gov.in"],
+      "sms_headers": ["UIDAI"],
+      "official_vpas": []
+    }
+  ]
+}
