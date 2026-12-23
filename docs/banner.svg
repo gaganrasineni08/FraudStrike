@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="FraudStrike: check before you act">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B4C"/><stop offset="1" stop-color="#2B4FB8"/></linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2"><circle cx="1060" cy="180" r="120"/><circle cx="1060" cy="180" r="180"/><circle cx="1060" cy="180" r="240"/></g>
+  <path d="M1060 82l84 32v62c0 54-35 88-84 106-49-18-84-52-84-106v-62z" fill="#FFFFFF"/>
+  <path d="M1074 122l-46 66h30l-12 54 48-70h-31z" fill="#B91C1C"/>
+  <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" fill="#FFFFFF">
+    <text x="72" y="150" font-size="80" font-weight="800" letter-spacing="-2">FraudStrike</text>
+    <text x="76" y="206" font-size="32" font-weight="600" fill="#C9D5FF">Check before you act.</text>
+    <text x="76" y="268" font-size="22" fill="#DDE4FF">Explainable scam detection for SMS, links, QR codes and UPI payments.</text>
+  </g>
+</svg>
