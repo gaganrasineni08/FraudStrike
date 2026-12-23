@@ -21,6 +21,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/gaganrasineni08/FraudStrike/raw/main/download/FraudStrike.apk"><b>⬇ Download the Android app (APK)</b></a><br>
+  Version 0.3.0 · 24 MB · Android 8.0 or newer · needs the server from the <a href="#quick-start">quick start</a>
+</p>
+
+<p align="center">
   <a href="#the-idea-catch-the-chain">The idea</a> ·
   <a href="#what-it-does">Features</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -104,7 +109,15 @@ curl -s localhost:8077/check/sms -H 'content-type: application/json' \
 
 Open `chrome://extensions` (or `brave://extensions`), turn on **Developer mode**, click **Load unpacked** and choose the `extension/` folder.
 
-### 3. Build the Android app
+### 3. Install the Android app
+
+[Download FraudStrike.apk](https://github.com/gaganrasineni08/FraudStrike/raw/main/download/FraudStrike.apk), open it on your phone and allow installs from your browser when Android asks. Then connect it to your server:
+
+- **Emulator:** works straight away. It finds the server on your computer.
+- **Real phone:** start the server with `--host 0.0.0.0`, join the same Wi-Fi, and enter `<computer IP>:8077` in the app's Settings.
+
+<details>
+<summary>Build it yourself instead</summary>
 
 Needs JDK 17 and the Android SDK (platform 35). Point `android/local.properties` at your SDK with `sdk.dir=/path/to/sdk`, then:
 
@@ -114,10 +127,9 @@ cd android
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-- **Emulator:** works straight away. It finds the server on your computer.
-- **Real phone:** start the server with `--host 0.0.0.0`, join the same Wi-Fi, and enter `<computer IP>:8077` in the app's Settings.
+Release builds are signed with your local debug key, which is fine for installing on your own phone but not for an app store. If the downloaded version is already installed, uninstall it first, because the two are signed with different keys.
 
-Release builds are signed with your local debug key, which is fine for installing on your own phone but not for an app store.
+</details>
 
 ## How it works
 
