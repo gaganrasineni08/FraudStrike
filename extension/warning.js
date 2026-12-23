@@ -8,7 +8,7 @@ const tab = await chrome.tabs.getCurrent();
 if (!report) {
   renderVerdict({ error: "This warning has expired" });
 } else {
-  renderVerdict(report.verdict, { target: report.text ? "Pasted message" : report.url });
+  renderVerdict(report.verdict, { target: report.text ? "Pasted message" : report.url, message: !!report.text });
   document.title = `PreGuard – ${document.getElementById("title").textContent}`;
 
   const isWarning = report.mode === "warning";

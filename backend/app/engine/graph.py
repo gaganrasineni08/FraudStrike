@@ -95,7 +95,7 @@ class ThreatGraph:
                 signals.append(Signal(
                     code="graph.known_bad_indicator",
                     severity=Severity.CRITICAL if bad >= 2 else Severity.HIGH, source="graph",
-                    message=f"{_cap(label)} was part of {bad} earlier scam(s) PreGuard blocked."))
+                    message=f"{label} was flagged as a scam in {bad} earlier PreGuard check{'s' if bad > 1 else ''}."))
             rest = [i for i in ids if i not in hit_ids]
             if rest:
                 q = ",".join("?" * len(rest))
@@ -141,7 +141,3 @@ class ThreatGraph:
             n, bad = self.db.execute("SELECT COUNT(*), SUM(bad_count > 0) FROM nodes").fetchone()
             e = self.db.execute("SELECT COUNT(*) FROM edges").fetchone()[0]
         return {"nodes": n, "bad_nodes": bad or 0, "edges": e}
-
-
-def _cap(s: str) -> str:
-    return s[:1].upper() + s[1:]

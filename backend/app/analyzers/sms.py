@@ -125,7 +125,7 @@ def analyze_sms(sender: str, body: str, registry: Registry | None = None) -> Ana
     phones = PHONE_RE.findall(body)
     if urls:
         signals.append(_sig("sms.contains_link", Severity.LOW,
-                            "It contains a link; PreGuard will check where it really leads."))
+                            "It contains a link. Links in messages are the most common way scams start."))
     if phones and claimed:
         signals.append(_sig("sms.callback_number", Severity.MEDIUM,
                             f"It asks you to call a mobile number for {claimed.name}. Use only the "

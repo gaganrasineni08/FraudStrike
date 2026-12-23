@@ -1,5 +1,5 @@
 import { checkSms, checkUrl, getSettings, saveSettings, serverOnline } from "./lib/api.js";
-import { TITLES, shouldSkip } from "./lib/logic.js";
+import { MESSAGE_TITLES, shouldSkip } from "./lib/logic.js";
 import { renderVerdict } from "./lib/render.js";
 
 const $ = (id) => document.getElementById(id);
@@ -59,7 +59,7 @@ $("check-msg").addEventListener("click", async () => {
   const card = document.createElement("div");
   card.className = `card hero tone-${verdict.error ? "error" : verdict.decision}`;
   const h = Object.assign(document.createElement("h1"), {
-    textContent: verdict.error ? "Could not check" : TITLES[verdict.decision] });
+    textContent: verdict.error ? "Could not check" : MESSAGE_TITLES[verdict.decision] });
   const p = Object.assign(document.createElement("p"), {
     textContent: verdict.error ? verdict.error : verdict.explanation.should });
   const ul = document.createElement("ul");

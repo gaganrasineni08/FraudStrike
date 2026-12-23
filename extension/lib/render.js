@@ -1,7 +1,7 @@
 // Renders a verdict into the five-question report. Uses textContent only:
 // every string may come from a scam page or message.
 
-import { TITLES } from "./logic.js";
+import { MESSAGE_TITLES, TITLES } from "./logic.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,7 +16,7 @@ function fillList(id, items, build) {
   ul.replaceChildren(...items.map(build));
 }
 
-export function renderVerdict(verdict, { target = "", heroId = "hero" } = {}) {
+export function renderVerdict(verdict, { target = "", heroId = "hero", message = false } = {}) {
   const hero = $(heroId);
   if (!verdict || verdict.error) {
     hero.className = "card hero tone-error";
@@ -29,7 +29,7 @@ export function renderVerdict(verdict, { target = "", heroId = "hero" } = {}) {
     return;
   }
   hero.className = `card hero tone-${verdict.decision}`;
-  setText("title", TITLES[verdict.decision] || verdict.decision);
+  setText("title", (message ? MESSAGE_TITLES : TITLES)[verdict.decision] || verdict.decision);
   setText("target", target);
   setText("score", `Risk ${verdict.score}/100`);
   const e = verdict.explanation;

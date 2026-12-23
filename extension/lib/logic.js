@@ -58,3 +58,6 @@ export const TITLES = {
   caution: "Be careful on this site",
   allow: "No problems found",
 };
+
+/** Pasted messages are not sites, so they need their own wording. */
+export const MESSAGE_TITLES = { ...TITLES, block: "Stop: likely a scam", caution: "Be careful with this message" };
