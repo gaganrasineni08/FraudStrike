@@ -122,7 +122,7 @@ Release builds are signed with your local debug key, which is fine for installin
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["📱 Android app"] --> API
     B["🌐 Browser extension"] --> API
     API["FastAPI"] --> S["SMS analyzer"]
