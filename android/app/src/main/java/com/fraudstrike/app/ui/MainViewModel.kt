@@ -1,4 +1,4 @@
-package com.preguard.app.ui
+package com.fraudstrike.app.ui
 
 import android.app.Application
 import androidx.compose.runtime.getValue
@@ -6,14 +6,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.preguard.app.data.ApiException
-import com.preguard.app.data.CheckRequest
-import com.preguard.app.data.Classify
-import com.preguard.app.data.DeviceContextBody
-import com.preguard.app.data.HistoryItem
-import com.preguard.app.data.PreGuardApi
-import com.preguard.app.data.Store
-import com.preguard.app.data.Verdict
+import com.fraudstrike.app.data.ApiException
+import com.fraudstrike.app.data.CheckRequest
+import com.fraudstrike.app.data.Classify
+import com.fraudstrike.app.data.DeviceContextBody
+import com.fraudstrike.app.data.HistoryItem
+import com.fraudstrike.app.data.FraudStrikeApi
+import com.fraudstrike.app.data.Store
+import com.fraudstrike.app.data.Verdict
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -38,7 +38,7 @@ sealed interface ResultState {
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     val store = Store(app)
-    private val api = PreGuardApi { store.apiBase }
+    private val api = FraudStrikeApi { store.apiBase }
 
     var stack by mutableStateOf(listOf<Screen>(Screen.Home)); private set
     var result by mutableStateOf<ResultState?>(null); private set

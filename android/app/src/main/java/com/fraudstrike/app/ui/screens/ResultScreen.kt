@@ -1,4 +1,4 @@
-package com.preguard.app.ui.screens
+package com.fraudstrike.app.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.RepeatMode
@@ -78,20 +78,20 @@ import androidx.compose.material.icons.rounded.CurrencyRupee
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.ui.graphics.drawscope.Stroke
-import com.preguard.app.Intents
-import com.preguard.app.data.CheckRequest
-import com.preguard.app.data.Classify
-import com.preguard.app.data.Decision
-import com.preguard.app.data.Evidence
-import com.preguard.app.data.Verdict
-import com.preguard.app.ui.MainViewModel
-import com.preguard.app.ui.ResultState
-import com.preguard.app.ui.Screen
-import com.preguard.app.ui.components.Dot
-import com.preguard.app.ui.components.SectionCard
-import com.preguard.app.ui.components.timeAgo
-import com.preguard.app.ui.theme.LocalDecisions
-import com.preguard.app.ui.theme.Overline
+import com.fraudstrike.app.Intents
+import com.fraudstrike.app.data.CheckRequest
+import com.fraudstrike.app.data.Classify
+import com.fraudstrike.app.data.Decision
+import com.fraudstrike.app.data.Evidence
+import com.fraudstrike.app.data.Verdict
+import com.fraudstrike.app.ui.MainViewModel
+import com.fraudstrike.app.ui.ResultState
+import com.fraudstrike.app.ui.Screen
+import com.fraudstrike.app.ui.components.Dot
+import com.fraudstrike.app.ui.components.SectionCard
+import com.fraudstrike.app.ui.components.timeAgo
+import com.fraudstrike.app.ui.theme.LocalDecisions
+import com.fraudstrike.app.ui.theme.Overline
 import kotlinx.coroutines.delay
 
 @Composable
@@ -244,7 +244,7 @@ private fun Done(vm: MainViewModel, state: ResultState.Done) {
             IdentityCard(v)
             DetailsCard(v)
             if (risky) ReportCard(onWarn = { Intents.shareWarning(ctx, Classify.warning(req, v)) })
-            Text("PreGuard gives advice, not a guarantee. When in doubt, contact the organisation through its official app or the number on your card.",
+            Text("FraudStrike gives advice, not a guarantee. When in doubt, contact the organisation through its official app or the number on your card.",
                 style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp))
         }
@@ -257,7 +257,7 @@ private fun Done(vm: MainViewModel, state: ResultState.Done) {
         }
     }
     }
-    com.preguard.app.ui.components.StatusBarScrim(scroll.value > 500, scheme.background)
+    com.fraudstrike.app.ui.components.StatusBarScrim(scroll.value > 500, scheme.background)
     }
 
     if (confirm && req != null) ProceedDialog(req, onDismiss = { confirm = false }) {
@@ -274,7 +274,7 @@ private fun proceed(ctx: android.content.Context, req: CheckRequest) = when (req
 
 /** Risk score as a dial around the verdict icon. */
 @Composable
-private fun RiskDial(score: Int, style: com.preguard.app.ui.theme.DecisionStyle) {
+private fun RiskDial(score: Int, style: com.fraudstrike.app.ui.theme.DecisionStyle) {
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }
     val progress by animateFloatAsState(if (shown) score / 100f else 0f, tween(900), label = "risk")
@@ -475,7 +475,7 @@ private fun ProceedDialog(req: CheckRequest, onDismiss: () -> Unit, onConfirm: (
         title = { Text(if (req is CheckRequest.Upi) "Pay anyway?" else "Open anyway?") },
         text = {
             Column {
-                Text("PreGuard found strong warning signs. Scammers often create urgency — a real bank will never ask for your PIN or OTP.")
+                Text("FraudStrike found strong warning signs. Scammers often create urgency — a real bank will never ask for your PIN or OTP.")
                 Spacer(Modifier.height(12.dp))
                 Row(Modifier.clip(MaterialTheme.shapes.small).clickable { understood = !understood },
                     verticalAlignment = Alignment.CenterVertically) {

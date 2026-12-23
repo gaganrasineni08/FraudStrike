@@ -1,4 +1,4 @@
-package com.preguard.app.data
+package com.fraudstrike.app.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -94,10 +94,10 @@ val json = Json {
     explicitNulls = false
 }
 
-/** What the user asked PreGuard to check. */
+/** What the user asked FraudStrike to check. */
 sealed interface CheckRequest {
     data class Message(val sender: String, val body: String) : CheckRequest
     data class Link(val url: String) : CheckRequest
-    /** [fromIntent]: another app/QR sent this payment to PreGuard, so we can hand it on afterwards. */
+    /** [fromIntent]: another app/QR sent this payment to FraudStrike, so we can hand it on afterwards. */
     data class Upi(val uri: String, val fromIntent: Boolean = false) : CheckRequest
 }

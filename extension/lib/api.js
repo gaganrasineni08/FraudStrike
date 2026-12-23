@@ -1,4 +1,4 @@
-// Talks to the PreGuard backend. Only the URL (or the pasted message) is sent,
+// Talks to the FraudStrike backend. Only the URL (or the pasted message) is sent,
 // and by default only to the local server on this computer.
 
 import { DEFAULT_SETTINGS } from "./logic.js";
@@ -36,7 +36,7 @@ async function post(path, body, timeoutMs) {
     if (!res.ok) return { error: `server returned ${res.status}` };
     return await res.json();
   } catch (e) {
-    return { error: e.name === "AbortError" ? "timed out" : "PreGuard server is not reachable" };
+    return { error: e.name === "AbortError" ? "timed out" : "FraudStrike server is not reachable" };
   } finally {
     clearTimeout(timer);
   }

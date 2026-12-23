@@ -1,4 +1,4 @@
-package com.preguard.app.ui.components
+package com.fraudstrike.app.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,9 +28,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import com.preguard.app.data.Decision
-import com.preguard.app.ui.theme.LocalDecisions
-import com.preguard.app.ui.theme.Overline
+import com.fraudstrike.app.data.Decision
+import com.fraudstrike.app.ui.theme.LocalDecisions
+import com.fraudstrike.app.ui.theme.Overline
 
 @Composable
 fun SectionCard(

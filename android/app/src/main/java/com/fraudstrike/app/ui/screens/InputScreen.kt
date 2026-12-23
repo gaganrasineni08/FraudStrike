@@ -1,4 +1,4 @@
-package com.preguard.app.ui.screens
+package com.fraudstrike.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,10 +54,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.preguard.app.data.CheckRequest
-import com.preguard.app.data.Classify
-import com.preguard.app.ui.Kind
-import com.preguard.app.ui.MainViewModel
+import com.fraudstrike.app.data.CheckRequest
+import com.fraudstrike.app.data.Classify
+import com.fraudstrike.app.ui.Kind
+import com.fraudstrike.app.ui.MainViewModel
 
 private data class Example(val label: String, val sender: String = "", val text: String)
 
@@ -158,7 +158,7 @@ fun InputScreen(vm: MainViewModel, kind: Kind) {
                     FieldActions(text, onPaste = { paste { text = it } }, onClear = { text = "" })
                 }
                 Kind.LINK -> {
-                    Hint("Paste the link before you open it. PreGuard follows short links and redirects safely on the server, not on your phone.")
+                    Hint("Paste the link before you open it. FraudStrike follows short links and redirects safely on the server, not on your phone.")
                     OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(),
                         label = { Text("Link") }, placeholder = { Text("https://…") }, singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),

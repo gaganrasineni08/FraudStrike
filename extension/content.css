@@ -1,4 +1,4 @@
-.preguard-box {
+.fraudstrike-box {
   all: initial;
   position: fixed; z-index: 2147483647; left: 50%; transform: translateX(-50%);
   max-width: min(720px, calc(100vw - 32px)); box-sizing: border-box;
@@ -6,10 +6,10 @@
   border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
   font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1b1f24;
 }
-.preguard-box strong { all: unset; font-weight: 700; white-space: nowrap; }
-.preguard-box span { all: unset; }
-.preguard-box button {
+.fraudstrike-box strong { all: unset; font-weight: 700; white-space: nowrap; }
+.fraudstrike-box span { all: unset; }
+.fraudstrike-box button {
   all: unset; position: absolute; right: 12px; top: 8px; cursor: pointer; font-size: 20px; line-height: 1;
 }
-.preguard-banner { top: 12px; background: #fff4d6; border: 1px solid #e0b432; }
-.preguard-guard { bottom: 16px; background: #ffe3e0; border: 1px solid #ef5350; }
+.fraudstrike-banner { top: 12px; background: #fff4d6; border: 1px solid #e0b432; }
+.fraudstrike-guard { bottom: 16px; background: #ffe3e0; border: 1px solid #ef5350; }

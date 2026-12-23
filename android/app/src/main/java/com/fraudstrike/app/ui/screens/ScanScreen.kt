@@ -1,4 +1,4 @@
-package com.preguard.app.ui.screens
+package com.fraudstrike.app.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -66,9 +66,9 @@ import com.google.mlkit.vision.common.InputImage
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import android.app.Activity
-import com.preguard.app.Intents
-import com.preguard.app.data.Classify
-import com.preguard.app.ui.MainViewModel
+import com.fraudstrike.app.Intents
+import com.fraudstrike.app.data.Classify
+import com.fraudstrike.app.ui.MainViewModel
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -126,7 +126,7 @@ fun ScanScreen(vm: MainViewModel) {
             Column(Modifier.align(Alignment.Center).padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Rounded.NoPhotography, null, Modifier.size(56.dp), tint = Color.White)
                 Spacer(Modifier.height(16.dp))
-                Text("PreGuard needs the camera to read QR codes. Pictures are read on this phone and never uploaded.",
+                Text("FraudStrike needs the camera to read QR codes. Pictures are read on this phone and never uploaded.",
                     color = Color.White, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(16.dp))
                 Button(onClick = {
@@ -145,7 +145,7 @@ fun ScanScreen(vm: MainViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(message ?: if (granted) "Point at a payment or link QR. PreGuard checks it before anything opens."
+            Text(message ?: if (granted) "Point at a payment or link QR. FraudStrike checks it before anything opens."
                 else "No camera? You can still check a QR from a picture.",
                 color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
             FilledTonalButton(onClick = {

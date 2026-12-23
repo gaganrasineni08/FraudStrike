@@ -1,4 +1,4 @@
-package com.preguard.app.data
+package com.fraudstrike.app.data
 
 import java.net.URLDecoder
 
@@ -70,7 +70,7 @@ object Classify {
             else -> "A scam message is going around"
         }
         val claim = verdict.passport.claimedEntity?.let { ", pretending to be $it" }.orEmpty()
-        return "⚠️ $what$claim. Don't tap, pay or share any code. Lost money? Call 1930 right away. (Checked with PreGuard)"
+        return "⚠️ $what$claim. Don't tap, pay or share any code. Lost money? Call 1930 right away. (Checked with FraudStrike)"
     }
 
     fun hostOf(url: String): String? = runCatching {

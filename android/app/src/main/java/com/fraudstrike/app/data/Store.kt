@@ -1,4 +1,4 @@
-package com.preguard.app.data
+package com.fraudstrike.app.data
 
 import android.content.Context
 import android.os.Build
@@ -19,7 +19,7 @@ data class HistoryItem(
 
 /** Small local store: settings + the last checks. Lives only on this phone. */
 class Store(context: Context) {
-    private val prefs = context.getSharedPreferences("preguard", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("fraudstrike", Context.MODE_PRIVATE)
 
     var apiBase: String
         get() = prefs.getString("api_base", null) ?: defaultApi

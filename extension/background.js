@@ -1,4 +1,4 @@
-// PreGuard background service worker.
+// FraudStrike background service worker.
 // Checks every top-level page as it starts loading: a fast offline check first,
 // then the deep (network) check. Block/Verify -> full warning page; Caution -> banner.
 // State lives in chrome.storage.session because service workers are short-lived.
@@ -105,8 +105,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 // ---------- right-click menu ----------
 
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({ id: "pg-link", title: "Check this link with PreGuard", contexts: ["link"] });
-  chrome.contextMenus.create({ id: "pg-text", title: "Check this message with PreGuard", contexts: ["selection"] });
+  chrome.contextMenus.create({ id: "pg-link", title: "Check this link with FraudStrike", contexts: ["link"] });
+  chrome.contextMenus.create({ id: "pg-text", title: "Check this message with FraudStrike", contexts: ["selection"] });
 });
 
 chrome.contextMenus.onClicked.addListener(async (info) => {

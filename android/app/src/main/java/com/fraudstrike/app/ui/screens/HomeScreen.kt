@@ -1,4 +1,4 @@
-package com.preguard.app.ui.screens
+package com.fraudstrike.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,16 +46,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.preguard.app.data.HistoryItem
-import com.preguard.app.ui.Kind
-import com.preguard.app.ui.MainViewModel
-import com.preguard.app.ui.Screen
-import com.preguard.app.ui.components.DecisionPill
-import com.preguard.app.ui.components.Dot
-import com.preguard.app.ui.components.IconBadge
-import com.preguard.app.ui.components.timeAgo
-import com.preguard.app.ui.theme.LocalDecisions
-import com.preguard.app.ui.theme.Overline
+import com.fraudstrike.app.data.HistoryItem
+import com.fraudstrike.app.ui.Kind
+import com.fraudstrike.app.ui.MainViewModel
+import com.fraudstrike.app.ui.Screen
+import com.fraudstrike.app.ui.components.DecisionPill
+import com.fraudstrike.app.ui.components.Dot
+import com.fraudstrike.app.ui.components.IconBadge
+import com.fraudstrike.app.ui.components.timeAgo
+import com.fraudstrike.app.ui.theme.LocalDecisions
+import com.fraudstrike.app.ui.theme.Overline
 
 @Composable
 fun HomeScreen(vm: MainViewModel) {
@@ -92,7 +92,7 @@ fun HomeScreen(vm: MainViewModel) {
         items(vm.history.take(4), key = { it.id }) { HistoryRow(it) { vm.open(it) } }
         item { TipCard() }
     }
-    com.preguard.app.ui.components.StatusBarScrim(list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 0, heroColors().last())
+    com.fraudstrike.app.ui.components.StatusBarScrim(list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 0, heroColors().last())
     }
 }
 
@@ -118,13 +118,13 @@ private fun Hero(vm: MainViewModel) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Shield, null, tint = Color.White, modifier = Modifier.size(26.dp))
             Spacer(Modifier.width(8.dp))
-            Text("PreGuard", style = MaterialTheme.typography.titleLarge, color = Color.White, modifier = Modifier.weight(1f))
+            Text("FraudStrike", style = MaterialTheme.typography.titleLarge, color = Color.White, modifier = Modifier.weight(1f))
             StatusChip(vm.online, needsSetup = vm.apiBase.isEmpty()) { vm.tab(Screen.Settings) }
         }
         Spacer(Modifier.height(24.dp))
         Text("Check before\nyou act.", style = MaterialTheme.typography.headlineLarge, color = Color.White)
         Spacer(Modifier.height(8.dp))
-        Text("Before you tap a link, pay, or share a code, let PreGuard tell you who is really asking.",
+        Text("Before you tap a link, pay, or share a code, let FraudStrike tell you who is really asking.",
             style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f),
             modifier = Modifier.padding(end = 12.dp))
         Spacer(Modifier.height(20.dp))
@@ -183,7 +183,7 @@ private fun ActionGrid(vm: MainViewModel) {
         scheme.primaryContainer to scheme.primary,
         scheme.secondaryContainer to scheme.secondary,
         scheme.tertiaryContainer to scheme.tertiary,
-        LocalDecisions.current[com.preguard.app.data.Decision.ALLOW].let { it.container to it.color },
+        LocalDecisions.current[com.fraudstrike.app.data.Decision.ALLOW].let { it.container to it.color },
     )
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         for (row in actions.indices.chunked(2)) {
@@ -223,7 +223,7 @@ private fun TipCard() {
             Icon(Icons.Rounded.TouchApp, null, tint = scheme.primary)
             Spacer(Modifier.width(12.dp))
             Text(
-                "From any app: select text and tap “Check with PreGuard”, or share a link to PreGuard.",
+                "From any app: select text and tap “Check with FraudStrike”, or share a link to FraudStrike.",
                 style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
             )
         }

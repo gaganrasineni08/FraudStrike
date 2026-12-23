@@ -1,4 +1,4 @@
-package com.preguard.app.ui
+package com.fraudstrike.app.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -35,15 +35,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.preguard.app.ui.screens.HistoryScreen
-import com.preguard.app.ui.screens.HomeScreen
-import com.preguard.app.ui.screens.InputScreen
-import com.preguard.app.ui.screens.ResultScreen
-import com.preguard.app.ui.screens.ScanScreen
-import com.preguard.app.ui.screens.SettingsScreen
+import com.fraudstrike.app.ui.screens.HistoryScreen
+import com.fraudstrike.app.ui.screens.HomeScreen
+import com.fraudstrike.app.ui.screens.InputScreen
+import com.fraudstrike.app.ui.screens.ResultScreen
+import com.fraudstrike.app.ui.screens.ScanScreen
+import com.fraudstrike.app.ui.screens.SettingsScreen
 
 @Composable
-fun PreGuardApp(vm: MainViewModel) {
+fun FraudStrikeApp(vm: MainViewModel) {
     // White status-bar icons over the blue home header and the camera; dark ones on light pages.
     val view = androidx.compose.ui.platform.LocalView.current
     val dark = androidx.compose.foundation.isSystemInDarkTheme()

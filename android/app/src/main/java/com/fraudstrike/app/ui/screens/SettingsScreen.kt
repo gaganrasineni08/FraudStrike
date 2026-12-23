@@ -1,4 +1,4 @@
-package com.preguard.app.ui.screens
+package com.fraudstrike.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,13 +43,13 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
-import com.preguard.app.BuildConfig
-import com.preguard.app.data.Store
-import com.preguard.app.data.Decision
-import com.preguard.app.ui.MainViewModel
-import com.preguard.app.ui.components.Dot
-import com.preguard.app.ui.components.SectionCard
-import com.preguard.app.ui.theme.LocalDecisions
+import com.fraudstrike.app.BuildConfig
+import com.fraudstrike.app.data.Store
+import com.fraudstrike.app.data.Decision
+import com.fraudstrike.app.ui.MainViewModel
+import com.fraudstrike.app.ui.components.Dot
+import com.fraudstrike.app.ui.components.SectionCard
+import com.fraudstrike.app.ui.theme.LocalDecisions
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +76,7 @@ fun SettingsScreen(vm: MainViewModel) {
             Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(16.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            SectionCard("PreGuard server", Icons.Rounded.Dns) {
+            SectionCard("FraudStrike server", Icons.Rounded.Dns) {
                 val d = LocalDecisions.current
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Dot(when (vm.online) { true -> d[Decision.ALLOW].color; false -> d[Decision.BLOCK].color; null -> d[Decision.CAUTION].color })
@@ -98,7 +98,7 @@ fun SettingsScreen(vm: MainViewModel) {
                     Button(onClick = { save() }) { Text("Save & test") }
                     if (Store.isEmulator) TextButton(onClick = { server = Store.EMULATOR_API; save() }) { Text("Use emulator default") }
                 }
-                Text("PreGuard runs on your own computer. Start it there with --host 0.0.0.0, join the same Wi-Fi, " +
+                Text("FraudStrike runs on your own computer. Start it there with --host 0.0.0.0, join the same Wi-Fi, " +
                     "then enter the computer's IP address followed by :8077.",
                     style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             }
@@ -113,14 +113,14 @@ fun SettingsScreen(vm: MainViewModel) {
                 }
             }
             SectionCard("Privacy", Icons.Rounded.Lock) {
-                Text("• Message text is sent to your PreGuard server only to check it, and is never saved there or on this phone.\n" +
+                Text("• Message text is sent to your FraudStrike server only to check it, and is never saved there or on this phone.\n" +
                     "• History on this phone keeps only the result and a short label (site name, sender or payee).\n" +
                     "• QR pictures are read on the phone.\n" +
                     "• On a call / screen-recording are sent as yes/no flags only.",
                     style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                 OutlinedButton(onClick = { confirmClear = true }, enabled = vm.history.isNotEmpty()) { Text("Clear history (${vm.history.size})") }
             }
-            Text("PreGuard ${BuildConfig.VERSION_NAME} · research prototype", style = MaterialTheme.typography.bodySmall,
+            Text("FraudStrike ${BuildConfig.VERSION_NAME} · research prototype", style = MaterialTheme.typography.bodySmall,
                 color = scheme.outline, modifier = Modifier.padding(4.dp))
         }
     }

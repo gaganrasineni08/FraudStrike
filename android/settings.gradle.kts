@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "PreGuard"
+rootProject.name = "FraudStrike"
 include(":app")

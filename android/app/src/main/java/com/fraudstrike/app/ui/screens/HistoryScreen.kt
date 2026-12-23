@@ -1,4 +1,4 @@
-package com.preguard.app.ui.screens
+package com.fraudstrike.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,8 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.preguard.app.data.Decision
-import com.preguard.app.ui.MainViewModel
+import com.fraudstrike.app.data.Decision
+import com.fraudstrike.app.ui.MainViewModel
 
 private enum class Filter(val label: String, val accepts: (Decision) -> Boolean) {
     ALL("All", { true }),

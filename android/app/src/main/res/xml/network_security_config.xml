@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prototype: the app talks only to the PreGuard server, which runs on your own computer
+<!-- Prototype: the app talks only to the FraudStrike server, which runs on your own computer
      over plain HTTP (emulator: 10.0.2.2, phone: the computer's Wi-Fi address). Android cannot
      allow cleartext by IP range, so it is allowed here; use HTTPS before any real deployment. -->
 <network-security-config>

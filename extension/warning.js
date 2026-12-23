@@ -9,7 +9,7 @@ if (!report) {
   renderVerdict({ error: "This warning has expired" });
 } else {
   renderVerdict(report.verdict, { target: report.text ? "Pasted message" : report.url, message: !!report.text });
-  document.title = `PreGuard – ${document.getElementById("title").textContent}`;
+  document.title = `FraudStrike – ${document.getElementById("title").textContent}`;
 
   const isWarning = report.mode === "warning";
   const proceedBox = document.getElementById("proceed-box");

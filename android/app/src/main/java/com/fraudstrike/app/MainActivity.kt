@@ -1,4 +1,4 @@
-package com.preguard.app
+package com.fraudstrike.app
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,11 +6,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import com.preguard.app.data.CheckRequest
-import com.preguard.app.data.DeviceSignals
-import com.preguard.app.ui.MainViewModel
-import com.preguard.app.ui.PreGuardApp
-import com.preguard.app.ui.theme.PreGuardTheme
+import com.fraudstrike.app.data.CheckRequest
+import com.fraudstrike.app.data.DeviceSignals
+import com.fraudstrike.app.ui.MainViewModel
+import com.fraudstrike.app.ui.FraudStrikeApp
+import com.fraudstrike.app.ui.theme.FraudStrikeTheme
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
         device = DeviceSignals(this)
         vm.deviceContext = device::snapshot
         if (savedInstanceState == null) handle(intent)
-        setContent { PreGuardTheme { PreGuardApp(vm) } }
+        setContent { FraudStrikeTheme { FraudStrikeApp(vm) } }
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -1,4 +1,4 @@
-"""Shared data models for PreGuard's analyzers, engine and API."""
+"""Shared data models for FraudStrike's analyzers, engine and API."""
 
 from __future__ import annotations
 

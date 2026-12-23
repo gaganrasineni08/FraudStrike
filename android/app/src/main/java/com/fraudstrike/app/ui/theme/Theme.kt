@@ -1,4 +1,4 @@
-package com.preguard.app.ui.theme
+package com.fraudstrike.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
@@ -21,7 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.preguard.app.data.Decision
+import com.fraudstrike.app.data.Decision
 
 private val Light = lightColorScheme(
     primary = Color(0xFF1E3A8A),
@@ -141,7 +141,7 @@ private val AppShapes = Shapes(
 )
 
 @Composable
-fun PreGuardTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun FraudStrikeTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     androidx.compose.runtime.CompositionLocalProvider(LocalDecisions provides palette(dark)) {
         MaterialTheme(
             colorScheme = if (dark) Dark else Light,

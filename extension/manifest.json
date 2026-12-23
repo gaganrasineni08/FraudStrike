@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "PreGuard",
+  "name": "FraudStrike",
   "version": "0.1.0",
   "description": "Checks links and pages before you act, and explains why something looks like a scam.",
   "permissions": ["storage", "webNavigation", "tabs", "contextMenus"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_popup": "popup.html", "default_title": "PreGuard" },
+  "action": { "default_popup": "popup.html", "default_title": "FraudStrike" },
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],

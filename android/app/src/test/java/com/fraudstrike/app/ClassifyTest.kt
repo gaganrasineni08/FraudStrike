@@ -1,10 +1,10 @@
-package com.preguard.app
+package com.fraudstrike.app
 
-import com.preguard.app.data.CheckRequest
-import com.preguard.app.data.Classify
-import com.preguard.app.data.Decision
-import com.preguard.app.data.Verdict
-import com.preguard.app.data.json
+import com.fraudstrike.app.data.CheckRequest
+import com.fraudstrike.app.data.Classify
+import com.fraudstrike.app.data.Decision
+import com.fraudstrike.app.data.Verdict
+import com.fraudstrike.app.data.json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

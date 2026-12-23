@@ -21,7 +21,7 @@ export function renderVerdict(verdict, { target = "", heroId = "hero", message =
   if (!verdict || verdict.error) {
     hero.className = "card hero tone-error";
     setText("title", "Could not check");
-    setText("should", verdict?.error ? `${verdict.error}. Start the PreGuard server and try again.` : "");
+    setText("should", verdict?.error ? `${verdict.error}. Start the FraudStrike server and try again.` : "");
     setText("score", "");
     setText("target", target);
     const qa = $("qa");

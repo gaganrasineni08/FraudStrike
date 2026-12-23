@@ -66,7 +66,7 @@ class ThreatGraph:
             os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.executescript(SCHEMA)
-        self.salt = salt or os.getenv("PREGUARD_GRAPH_SALT", "preguard-dev-salt")
+        self.salt = salt or os.getenv("FRAUDSTRIKE_GRAPH_SALT", "fraudstrike-dev-salt")
         self.registry = registry or get_registry()
         self._lock = threading.Lock()
 
@@ -95,7 +95,7 @@ class ThreatGraph:
                 signals.append(Signal(
                     code="graph.known_bad_indicator",
                     severity=Severity.CRITICAL if bad >= 2 else Severity.HIGH, source="graph",
-                    message=f"{label} was flagged as a scam in {bad} earlier PreGuard check{'s' if bad > 1 else ''}."))
+                    message=f"{label} was flagged as a scam in {bad} earlier FraudStrike check{'s' if bad > 1 else ''}."))
             rest = [i for i in ids if i not in hit_ids]
             if rest:
                 q = ",".join("?" * len(rest))

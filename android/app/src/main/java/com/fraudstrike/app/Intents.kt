@@ -1,4 +1,4 @@
-package com.preguard.app
+package com.fraudstrike.app
 
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -7,14 +7,14 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 
-/** Hand-offs to other apps. PreGuard never dials, pays or opens anything without the user tapping. */
+/** Hand-offs to other apps. FraudStrike never dials, pays or opens anything without the user tapping. */
 object Intents {
     fun openLink(ctx: Context, url: String) {
         val full = if ("://" in url) url else "https://$url"
         start(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(full)), "No browser found")
     }
 
-    /** Re-open the payment in the user's UPI app, never in PreGuard itself. */
+    /** Re-open the payment in the user's UPI app, never in FraudStrike itself. */
     fun payWithUpiApp(ctx: Context, uri: String) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
         val others = ctx.packageManager.queryIntentActivities(intent, 0)

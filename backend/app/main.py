@@ -1,4 +1,4 @@
-"""PreGuard API. Run: uvicorn app.main:app --reload (from backend/)."""
+"""FraudStrike API. Run: uvicorn app.main:app --reload (from backend/)."""
 
 import os
 from pathlib import Path
@@ -9,9 +9,9 @@ from app.engine.graph import ThreatGraph
 from app.models import SmsCheck, UpiCheck, UrlCheck, Verdict
 from app.pipeline import Pipeline
 
-GRAPH_PATH = os.getenv("PREGUARD_DB", str(Path(__file__).resolve().parents[1] / "var" / "graph.sqlite3"))
+GRAPH_PATH = os.getenv("FRAUDSTRIKE_DB", str(Path(__file__).resolve().parents[1] / "var" / "graph.sqlite3"))
 
-app = FastAPI(title="PreGuard", version="0.2.0",
+app = FastAPI(title="FraudStrike", version="0.2.0",
               description="Pre-action fraud checks for links, messages and UPI payments.")
 pipeline = Pipeline(graph=ThreatGraph(GRAPH_PATH))
 

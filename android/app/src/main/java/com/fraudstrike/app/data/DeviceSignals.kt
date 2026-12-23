@@ -1,4 +1,4 @@
-package com.preguard.app.data
+package com.fraudstrike.app.data
 
 import android.app.Activity
 import android.content.Context

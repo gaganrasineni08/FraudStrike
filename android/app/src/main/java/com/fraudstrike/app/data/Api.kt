@@ -1,4 +1,4 @@
-package com.preguard.app.data
+package com.fraudstrike.app.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -11,14 +11,14 @@ import java.net.URL
 /** [offline] is true when the server could not be reached at all (as opposed to answering with an error). */
 class ApiException(message: String, val offline: Boolean = false) : Exception(message)
 
-/** Talks to the PreGuard backend (FastAPI). */
-class PreGuardApi(private val baseUrl: () -> String) {
+/** Talks to the FraudStrike backend (FastAPI). */
+class FraudStrikeApi(private val baseUrl: () -> String) {
 
     suspend fun isOnline(): Boolean = withContext(Dispatchers.IO) {
         runCatching {
             val c = open("/health", timeoutMs = 2500)
             c.requestMethod = "GET"
-            // Any web server can answer 200; only PreGuard answers with this body.
+            // Any web server can answer 200; only FraudStrike answers with this body.
             c.responseCode == 200 && HEALTHY.containsMatchIn(c.inputStream.bufferedReader().use { it.readText() })
         }.getOrDefault(false)
     }
@@ -43,7 +43,7 @@ class PreGuardApi(private val baseUrl: () -> String) {
     }
 
     private suspend fun post(path: String, body: String, deep: Boolean): Verdict = withContext(Dispatchers.IO) {
-        if (baseUrl().isEmpty()) throw ApiException("No PreGuard server is set up yet. Add its address in Settings.", offline = true)
+        if (baseUrl().isEmpty()) throw ApiException("No FraudStrike server is set up yet. Add its address in Settings.", offline = true)
         try {
             val c = open(path, timeoutMs = if (deep) 20_000 else 6_000)
             c.requestMethod = "POST"
@@ -59,9 +59,9 @@ class PreGuardApi(private val baseUrl: () -> String) {
         } catch (e: SocketTimeoutException) {
             throw ApiException("The check took too long. Try again, or turn off deep check.")
         } catch (e: IOException) {
-            throw ApiException("Can't reach the PreGuard server at ${baseUrl()}. Check the address in Settings.", offline = true)
+            throw ApiException("Can't reach the FraudStrike server at ${baseUrl()}. Check the address in Settings.", offline = true)
         } catch (e: IllegalArgumentException) { // includes SerializationException: the reply was not a verdict
-            throw ApiException("${baseUrl()} answered, but it isn't a PreGuard server. Check the address in Settings.", offline = true)
+            throw ApiException("${baseUrl()} answered, but it isn't a FraudStrike server. Check the address in Settings.", offline = true)
         }
     }
 }

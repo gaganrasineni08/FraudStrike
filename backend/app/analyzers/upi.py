@@ -88,7 +88,7 @@ def analyze_upi(
         else:
             passport.level = VerificationLevel.UNVERIFIED
             signals.append(_sig("upi.unverified_brand_vpa", Severity.MEDIUM,
-                                f"PreGuard cannot confirm that {vpa or 'this UPI ID'} belongs to "
+                                f"FraudStrike cannot confirm that {vpa or 'this UPI ID'} belongs to "
                                 f"{claimed.name}. Pay only through {claimed.name}'s official app or website."))
     elif claimed_merchant and name:
         passport.claimed_entity = claimed_merchant

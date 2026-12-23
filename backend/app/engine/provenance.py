@@ -78,7 +78,7 @@ def upi_evidence(claimed: Entity, vpa: str) -> Evidence:
         return Evidence(check="upi_id", value=vpa, status=X,
                         detail=f"{vpa} is a personal mobile-number UPI ID, not a business account.")
     return Evidence(check="upi_id", value=vpa, status=U,
-                    detail=f"{vpa} is not in PreGuard's list of verified {claimed.name} UPI IDs.")
+                    detail=f"{vpa} is not in FraudStrike's list of verified {claimed.name} UPI IDs.")
 
 
 def level_from(evidence: list[Evidence]) -> VerificationLevel:

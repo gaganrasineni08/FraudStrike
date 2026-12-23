@@ -28,7 +28,7 @@ export function hostOf(url) {
   try { return new URL(url).hostname.toLowerCase(); } catch { return null; }
 }
 
-/** Pages the extension must never check: non-web pages and PreGuard's own server. */
+/** Pages the extension must never check: non-web pages and FraudStrike's own server. */
 export function shouldSkip(url, apiBase) {
   if (!/^https?:\/\//i.test(url || "")) return true;
   const host = hostOf(url);

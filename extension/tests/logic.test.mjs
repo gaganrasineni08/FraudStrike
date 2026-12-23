@@ -12,7 +12,7 @@ test("block and verify open the warning page, caution shows a banner", () => {
   assert.equal(actionFor("allow"), "none");
 });
 
-test("never checks non-web pages or the PreGuard server itself", () => {
+test("never checks non-web pages or the FraudStrike server itself", () => {
   assert.ok(shouldSkip("chrome://newtab/", API));
   assert.ok(shouldSkip("chrome-extension://abc/warning.html", API));
   assert.ok(shouldSkip("http://127.0.0.1:8077/docs", API));

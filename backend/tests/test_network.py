@@ -149,7 +149,7 @@ def test_sms_deep_check_uses_final_page():
     assert "net.new_domain" in {s.code for s in v.signals}
 
 
-@pytest.mark.skipif(not os.getenv("PREGUARD_LIVE"), reason="set PREGUARD_LIVE=1 to hit the real network")
+@pytest.mark.skipif(not os.getenv("FRAUDSTRIKE_LIVE"), reason="set FRAUDSTRIKE_LIVE=1 to hit the real network")
 def test_live_official_site():
     v = Pipeline().check_url(UrlCheck(url="https://www.hdfcbank.com", deep=True))
     assert v.decision == Decision.ALLOW
