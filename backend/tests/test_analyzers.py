@@ -1,3 +1,5 @@
+import pytest
+
 from app.analyzers.sms import analyze_sms, mask_otp
 from app.analyzers.upi import analyze_upi, parse_upi_uri
 from app.analyzers.url import analyze_url
@@ -78,6 +80,25 @@ def test_otp_masking():
     assert "123456" not in mask_otp("Your OTP is 123456. Do not share.")
 
 
+@pytest.mark.parametrize("body", [
+    "Your appointment is confirmed for 5 pm. See you at the first floor desk.",
+    "Courtesy reminder: your library books are due on Monday",
+    "Sorry, I won't make it to dinner",
+    "Sorry, I won’t make it to dinner",
+])
+def test_everyday_words_are_not_scam_cues(body):
+    assert not {"sms.authority", "sms.reward"} & codes(analyze_sms("", body))
+
+
+@pytest.mark.parametrize("body, code", [
+    ("An FIR is registered against you.", "sms.authority"),
+    ("Appear in court tomorrow", "sms.authority"),
+    ("You have WON Rs 5 lakh!", "sms.reward"),
+])
+def test_short_cue_words_are_still_found(body, code):
+    assert code in codes(analyze_sms("", body))
+
+
 # ---------------- UPI ----------------
 
 def test_parse_upi_uri():
@@ -98,3 +119,12 @@ def test_brand_paid_to_personal_number_vpa():
 def test_qr_merchant_name_mismatch():
     r = analyze_upi(uri="upi://pay?pa=rahulk22@okaxis&pn=Rahul%20Kumar", claimed_merchant="Sharma General Store")
     assert "upi.payee_name_mismatch" in codes(r)
+
+
+def test_note_cues_match_whole_words_only():
+    assert "upi.fee_lure" not in codes(analyze_upi(payee_vpa="shop@okaxis", note="Refined oil 1L"))
+    assert "upi.fee_lure" in codes(analyze_upi(payee_vpa="shop@okaxis", note="Traffic fine"))
+    soup = analyze_upi(payee_vpa="shop@okaxis", is_collect_request=True, note="Wonton soup")
+    assert "upi.collect_request" in codes(soup)
+    prize = analyze_upi(payee_vpa="shop@okaxis", is_collect_request=True, note="You won Rs 5000")
+    assert "upi.collect_request_receive_lure" in codes(prize)

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 
+from app.analyzers.text import has_cue
 from app.models import AnalyzerResult, Severity, Signal, TrustPassport, VerificationLevel
 from app.registry import Registry, get_registry, is_phone_number, normalise_sender
 
@@ -117,7 +118,7 @@ def analyze_sms(sender: str, body: str, registry: Registry | None = None) -> Ana
 
     # --- Social-engineering cues --------------------------------------------
     for code, (sev, msg, keys) in CUES.items():
-        if any(k in low for k in keys):
+        if has_cue(low, keys):
             signals.append(_sig(f"sms.{code}", sev, msg))
 
     # --- Embedded links and numbers -----------------------------------------

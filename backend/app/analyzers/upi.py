@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from app.analyzers.text import has_cue
 from app.models import AnalyzerResult, Severity, Signal, TrustPassport, VerificationLevel
 from app.registry import Registry, get_registry
 
@@ -61,7 +62,7 @@ def analyze_upi(
 
     # --- Collect request: PIN means SENDING money -----------------------------
     if is_collect_request:
-        lure = any(w in note.lower() for w in RECEIVE_LURES)
+        lure = has_cue(note, RECEIVE_LURES)
         signals.append(_sig(
             "upi.collect_request_receive_lure" if lure else "upi.collect_request",
             Severity.CRITICAL if lure else Severity.MEDIUM,
@@ -100,7 +101,7 @@ def analyze_upi(
         else:
             passport.level = VerificationLevel.PARTIAL
 
-    if note and any(w in note.lower() for w in ("kyc", "verification fee", "unblock", "penalty", "fine")):
+    if has_cue(note, ("kyc", "verification fee", "unblock", "penalty", "fine")):
         signals.append(_sig("upi.fee_lure", Severity.HIGH,
                             "The payment note mentions a KYC, unblocking or penalty fee, a common scam."))
 
